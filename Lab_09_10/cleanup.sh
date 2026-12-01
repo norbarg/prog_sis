@@ -1,13 +1,11 @@
 #!/bin/bash
 
-# Початкові параметри
 TARGET_DIR="."
 RECURSIVE=false
 FORCE=false
 TEST=false
 DIR_SET=false
 
-# Виведення довідки
 show_help() {
     echo "Usage: $0 [-y] [-r] [-t] [directory]"
     echo "  -h, --help       Show help"
@@ -16,13 +14,11 @@ show_help() {
     echo "  -t, --test       Show files without deleting"
 }
 
-# Перевірка першого параметра
 if [[ "$1" == "-y" || "$1" == "--yes" ]]; then
     FORCE=true
     shift
 fi
 
-# Обробка аргументів командного рядка
 while [[ $# -gt 0 ]]; do
     case "$1" in
         -h|--help)
@@ -51,7 +47,6 @@ while [[ $# -gt 0 ]]; do
     shift
 done
 
-# Перевірка існування директорії
 if [[ ! -d "$TARGET_DIR" ]]; then
     echo "Directory not found: $TARGET_DIR" >&2
     exit 1
@@ -59,14 +54,12 @@ fi
 
 TARGET_DIR=$(realpath -- "$TARGET_DIR") || exit 1
 
-# Налаштування глибини пошуку
 DEPTH=()
 
 if [[ "$RECURSIVE" == false ]]; then
     DEPTH=(-maxdepth 1)
 fi
 
-# Пошук та обробка зайвих файлів
 while IFS= read -r -d '' file; do
     if [[ "$TEST" == true ]]; then
         echo "Would delete: $file"
@@ -81,7 +74,6 @@ done < <(
         -o -name "_*" -o -name "~*" \) -print0
 )
 
-# Видалення порожніх вкладених директорій
 if [[ "$RECURSIVE" == true && "$TEST" == false ]]; then
     find "$TARGET_DIR" -mindepth 1 -depth \
         -type d -empty -delete

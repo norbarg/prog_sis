@@ -45,13 +45,11 @@ touch "$CLEAN/temp file.tmp"
 touch "$CLEAN/nested/data.tmp"
 touch "$CLEAN/nested/notes.txt"
 
-# Тест 1. Виведення довідки
 echo "=== Test 1: Help mode ==="
 
 OUTPUT=$("$SCRIPT_DIR/cleanup.sh" -h)
 check "Help is displayed" grep -q "Usage:" <<< "$OUTPUT"
 
-# Тест 2. Режим без видалення
 echo
 echo "=== Test 2: Dry-run mode ==="
 
@@ -62,7 +60,6 @@ check "Temporary file preserved" test -f "$CLEAN/cache.tmp"
 check "File with spaces preserved" test -f "$CLEAN/temp file.tmp"
 check "Nested file not listed" test "${OUTPUT#*nested/data.tmp}" = "$OUTPUT"
 
-# Тест 3. Рекурсивний тестовий режим
 echo
 echo "=== Test 3: Recursive dry-run ==="
 
@@ -73,7 +70,6 @@ check "Nested file found" grep -q "nested/data.tmp" <<< "$OUTPUT"
 check "Nested file preserved" test -f "$CLEAN/nested/data.tmp"
 check "Empty directory preserved" test -d "$CLEAN/empty"
 
-# Тест 4. Примусове рекурсивне видалення
 echo
 echo "=== Test 4: Recursive forced cleanup ==="
 
@@ -90,7 +86,6 @@ check "Regular file preserved" test -f "$CLEAN/report.txt"
 check "Nested regular file preserved" test -f "$CLEAN/nested/notes.txt"
 check "Target directory preserved" test -d "$CLEAN"
 
-# Тест 5. Маркування застарілих файлів
 echo
 echo "=== Test 5: Mark unused files ==="
 
@@ -107,7 +102,6 @@ check "Original filename removed" test ! -e "$MARK/old.txt"
 check "New file preserved" test -f "$MARK/new.txt"
 check "No duplicate prefix" test ! -e "$MARK/~~marked.txt"
 
-# Тест 6. Повторне маркування
 echo
 echo "=== Test 6: Repeated marking ==="
 
@@ -117,7 +111,6 @@ STATUS=$?
 check "Exit status is 1" test "$STATUS" -eq 1
 check "Marked file preserved" test -f "$MARK/~old.txt"
 
-# Тест 7. Автоматичне очищення
 echo
 echo "=== Test 7: Automatic cleanup ==="
 
@@ -132,7 +125,6 @@ check "Marked file removed" test ! -e "$AUTO/~unused.txt"
 check "Temporary file removed" test ! -e "$AUTO/session.tmp"
 check "Regular file preserved" test -f "$AUTO/regular.txt"
 
-# Тест 8. Відсутність нових застарілих файлів
 echo
 echo "=== Test 8: Automatic cleanup skipped ==="
 
@@ -142,7 +134,6 @@ touch "$AUTO/new.tmp"
 
 check "Cleanup correctly skipped" test -f "$AUTO/new.tmp"
 
-# Підсумки тестування
 echo
 echo "=============================="
 echo "Passed: $PASSED"
