@@ -1,18 +1,14 @@
 #!/bin/bash
 
-# Директорія розташування скриптів
 SCRIPT_DIR="$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" && pwd)"
 
-# Створення тимчасової тестової директорії
 TEST_DIR=$(mktemp -d) || exit 1
 
-# Видалення тестової директорії після завершення
 trap 'rm -rf -- "$TEST_DIR"' EXIT
 
 PASSED=0
 FAILED=0
 
-# Функція перевірки результатів
 check() {
     local description="$1"
     shift
@@ -26,7 +22,6 @@ check() {
     fi
 }
 
-# Створення тестової структури
 mkdir -p "$TEST_DIR/cleanup/nested"
 mkdir -p "$TEST_DIR/cleanup/empty"
 mkdir -p "$TEST_DIR/mark"
